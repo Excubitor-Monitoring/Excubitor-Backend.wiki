@@ -1,0 +1,63 @@
+# Building
+
+## Build dependencies
+
+The following packages are needed for building. 
+
+_Note: Building is only supported on linux. Other systems are considered unsupported and the build process is not guaranteed to work_
+
+- Go 1.19 or 1.20
+- make
+- libpam
+
+The remaining dependencies are automatically installed by go. Thus, an active internet connection is needed to build the project reliably.
+
+### Installing dependencies
+
+#### Fedora 37 and newer
+
+```bash
+sudo dnf install golang make pam-devel
+```
+
+#### Ubuntu 23.04 LTS and (most) derivatives
+
+```bash
+sudo apt update
+sudo apt install golang make libpam0g-dev
+```
+
+#### Debian 11 (Bullseye)
+
+##### 1. apt update
+
+```bash
+sudo apt update
+```
+
+##### 2. Activate backports repositories
+
+Add the following line to your `/etc/apt/sources.list`-file:
+
+```
+deb http://deb.debian.org/debian bullseye-backports main
+```
+
+##### 3. Install go 1.19 (or 1.20) and other dependencies
+
+```bash
+sudo apt update
+sudo apt install -t bullseye-backports golang-1.19
+sudo apt install make libpam0g-dev
+```
+
+## Build project
+
+To build the project run the following command in the project's root directory:
+
+```bash
+make build
+```
+
+The compiled binary can be found in the `bin` folder
+
