@@ -1,10 +1,10 @@
 # Building
 
+_Note: Building is only supported on linux. Other systems are considered unsupported and the build process is not guaranteed to work!_
+
 ## Build dependencies
 
 The following packages are needed for building. 
-
-_Note: Building is only supported on linux. Other systems are considered unsupported and the build process is not guaranteed to work!_
 
 - Go 1.19 or 1.20
 - make
