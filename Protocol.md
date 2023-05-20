@@ -94,3 +94,19 @@ In HIST requests you can specify multiple parameters in the value field:
 ```
 
 In the `after` field you can specify the earliest possible date for a returned measurement, in `until` you can specify the latest possible date for a returned measurement. The `max_density` field allows for specifying the least temporal difference between two returned measurements. This allows for reducing the payload size when no fine-grained information is needed.
+
+### HIST Reply
+
+A HIST Reply is encoded as an escaped json string within the value field of a websocket reply.
+
+Semantics:
+
+```json
+{
+    "timestamp": "<Timestamp compliant to RFC 3339>",
+    "message": {
+        "target": "<Target of the original message>",
+        "value": "<Value of the original message"
+    }
+}
+```
