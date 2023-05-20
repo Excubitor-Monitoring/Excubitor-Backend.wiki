@@ -107,3 +107,28 @@ Example:
   }
 }
 ```
+
+## Memory
+
+### `Memory.MemInfo`
+
+Semantics of reply:
+
+```json
+{
+    "mem_total": <Total memory in KB>,
+    "mem_free": <Free memory in kB>,
+    "mem_available": <Available memory in kB>
+}
+```
+
+### `Memory.SwapInfo`
+
+Semantics of reply:
+
+```json
+{
+    "swap_total": <Total swap in KB>,
+    "swap_free": <Free swap in KB>
+}
+```
