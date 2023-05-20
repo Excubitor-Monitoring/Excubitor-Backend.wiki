@@ -24,3 +24,9 @@ _Note: 1 is most important_
 |http.cors.allowed_headers|EXCUBITOR_HTTP_CORS_ALLOWED-HEADERS|N/A|["Origin", "Content-Type", "Authorization"]|Array of HTTP headers|
 |http.auth.jwt.access_token_secret|EXCUBITOR_HTTP_AUTH_JWT_ACCESS-TOKEN-SECRET|N/A|Empty string|JWT secret|
 |http.auth.jwt.refresh_token_secret|EXCUBITOR_HTTP_AUTH_JWT_REFRESH-TOKEN-SECRET|N/A|Empty string|JWT secret|
+|data.module_clock|EXCUBITOR_DATA_MODULE-CLOCK|5s|Duration*|
+|data.storage_time|EXCUBITOR_DATA_STORAGE-TIME|720h|Duration*|
+|data.purge_cycle|EXCUBITOR_DATA_PURGE-CYCLE|1h|Duration*|
+|data.database_file|EXCUBITOR_DATA_DATABASE-FILE|"history.db"|Any file path|
+
+*: Parsed using [time.ParseDuration](https://pkg.go.dev/time#ParseDuration). Valid units are "ns", "us/µs", "ms", "s", "m" and "h". They can be mixed (e.g. "5m12s").
