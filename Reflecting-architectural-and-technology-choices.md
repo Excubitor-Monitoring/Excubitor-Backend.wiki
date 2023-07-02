@@ -65,6 +65,20 @@ A reason for which we chose Go for our backend is its enormous network stack. It
 
 But besides HTTP, the `net` package which essentially contains the complete network stack of Go provides many tools for other protocol such as tcp, udp, tls, smtp, ip and rpc. However, there is a supplementary package called x/net that is an extension to the standard library. It additionally provides support for HTTP/2, websocket, dns, icmp and webdav.
 
+This powerful network stack allowed us to almost exclusively use the built-in functionality to do http, websocket and rpc connections in our project. Solely for the purpose of WebSocket Upgrades and CORS we needed additional libraries.
+
+## When to use and when not to use Go?
+
+Go is a fascinating language when searching for a middle ground between low level APIs and higher level language features. Go doesn't provide much syntactical sugar. However, most ideas implemented in Go make for an excellent programming experience.
+
+However, Go - as no programming language is or ever will be - isn't a tool for any purpose. Go shines when it comes to its great network stack and handling concurrency. 
+
+However, the lack of functional programming aspects and the mapreduce concept make manipulation of data oftentimes tedious and harder than it could be. When dealing with lots of data, rust or python might be a better choice. 
+
+It also does not shine when it comes to quick and dirty approaches. Most built-in functionality it provides is crude and rudimentary by design, so that the user (i.e. programmer) can adjust it to its needs. This means that most things won't work for a project out of the box but need to be combined with own solutions, wrappers and ideas. While this flexibility brings great advantages in long term projects where things like logging and networking can be tailored to the needs of the application, when doing a quick project, a interpreted/scripting language like python, javascript or even bash would do a better job. 
+
+tldr; use Go with network-related stuff, highly concurrent applications, microservices or general backend tasks. Stay away from it when it comes to easy handling of data, quick and dirty projects and frontend tasks.  
+
 # Configuration libraries
 
 The most popular library for configuring a Go application seems to be [viper](https://github.com/spf13/viper). However, due to it's abundant feature set it is quite a big dependency. 
