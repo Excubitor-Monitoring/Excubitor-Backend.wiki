@@ -3,6 +3,7 @@
     - [[Building from source]]
     - [[Configuration]]
     - [[Integrated modules]]
+    - [[Developing a plugin for Excubitor]]
 - Protocol Documentation
     - [[Protocol]]
 - Reflection
