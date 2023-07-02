@@ -35,21 +35,21 @@ A drawback of Go in respect of binary size is that its compiler is designed to s
 
 Further size improvements can be made through UPX which compresses the binary. However, this leads to the binary potentially being flagged by anti-malware software. Also, when compressed, a binary is loaded into memory as a whole while only needed parts are loaded in uncompressed binaries.
 
-### Testing
+## Testing
 
 Go provides a powerful but simple testing framework in its standard library. Tests can be run through the `go test` command which also provides neat tools like coverage checking. 
 
-#### `testing.T`
+### `testing.T`
 
 A Go test needs to be getting a `testing.T` struct as parameter. The `testing.T` has several methods that make it possible to control the tests result and how it is run. The Fail method marks the test as failed and continues its execution, while FailNow cancels the test immediately. However, it does not stop goroutines and other tests are still run. The Error method logs a message before calling Fail and the Fatal method does the same but calls FailNow. 
 
 Parameterized testing is possible through table driven tests and the Run method which can run a test function under a given name and combined with a for-loop starts 
 
-#### `testing.M`
+### `testing.M`
 
 The testing.M stuct can be used to configure the tests of an entire package before any of them are run. 
 
-#### Considerations
+### Considerations
 
 The Go testing framework certainly is pretty bare bones but also very powerful and mighty. Due to the tests being located in the same package as the code, all variables are visible to the tests. This means, other than in object oriented programming languages like Java, where fields are protected through access modifiers even against access from tests, in Go we can access any variable inside the package. This means, that it is easier to structure code for convenient testing.
 
@@ -58,6 +58,12 @@ While the methods for testing are certainly enough, there are no methods to test
 What about mocking? Mocking isn't really a thing you need to do in Go. Simply implement the interface with your own testing implementation as seen in the tests for the logging wrapper and you're good to go.
 
 All in all, testing in Go has been as good as with any other language I did it in before. However, the way errors are handled in Go certainly made it easier to not miss something. And the best thing is, that all this can be done with just the standard library.
+
+## Network stack
+
+A reason for which we chose Go for our backend is its enormous network stack. It is very easy to setup a working http server within minutes. But it also provides a huge flexibility due to the concept of HandlerFunc, a type that's just a function that accepts a HTTP request and a writer to write its answer to. Using this concept it is very easy to implement routers or middlewares yourself.
+
+But besides HTTP, the `net` package which essentially contains the complete network stack of Go provides many tools for other protocol such as tcp, udp, tls, smtp, ip and rpc. However, there is a supplementary package called x/net that is an extension to the standard library. It additionally provides support for HTTP/2, websocket, dns, icmp and webdav.
 
 # Configuration libraries
 
