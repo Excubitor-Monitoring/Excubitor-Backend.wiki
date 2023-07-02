@@ -1,0 +1,1 @@
+# Developing a plugin for Excubitor
