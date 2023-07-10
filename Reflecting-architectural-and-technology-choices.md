@@ -87,6 +87,33 @@ That's the reason, I switched to [koanf](https://github.com/knadh/koanf) which p
 
 It also allows to easily combine multiple sources for configuration by just loading them into the same config object. 
 
+# Publisher-Subscriber-Pattern
 
+Our intent for this project was to experiment with modularity. Thus, we established the rule 'Modularity at all costs'. This lead us to choose a publish subscriber pattern as the heart of our backend application. 
 
- 
+## Pro PubSub
+
+The approach of using a publisher subscriber pattern provided us with the needed flexibility to keep adding modules and even make them loadable through RPC plugins - which was very easy to do due to the decoupling the pattern brought to our application.
+
+Also, it allowed us to save all measured data in out database. If we would not have used a PubSub system, this would have been more difficult.
+
+## Contra PubSub
+
+### No communication between user and modules
+
+However, our design of the publisher subscriber pattern does not allow the user to communicate with the modules. The only thing an API consumer can do is to request or subscribe to some resource.
+
+This means that certain use cases can't be met with our application. For example, there is no way of searching for specific information using a module. It can only publish all data it has gathered and the filtering needs to be done on the client side. Also, we could not have a plugin that can be used to update software or even run a terminal in the browser (as seen in [Cockpit](https://cockpit-project.org/)). 
+
+While doing updates or running a terminal isn't a thing pure monitoring software does, having the possibility to configure modules and filter what data the user wants, would be a nice feature. One way to circumvent this limitation would be to add the possibility of configuring the expected returned data through the request's value field and manipulating the JSON output on the server side (as seen in the HIST request handling). However, this would add additional overhead. 
+
+This idea shows the question we asked ourselves throughout the development of our application and our protocol: "How do we circumvent our own barriers?". 
+
+### High latency
+
+When requesting a resource via GET, the user has to wait until the next measurement comes in. This also is due to the limitation of not having a direct way of communicating to the modules. This could be somewhat circumvent by just returning the last entry in the database. However, this would lead to the frontend getting outdated information - and the REPLY message has no way of showing the time the data was captured at.
+
+## tl;dr
+
+The PubSub pattern certainly is useful. However, it may only be used where it can be really beneficial. For example, when handling events or whenever multiple parts of a software need to be informed about a certain message.
+
