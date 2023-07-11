@@ -135,5 +135,9 @@ It is understandable that a company with this kind of library ecosystem likes to
 
 Another drawback of go-plugin lies in documentation. The documentation is somewhat all over the place. There are multiple small README files and an example folder. However, there is no single place to get all information about how to use go-plugin. Therefore, we needed to reverse engineer the examples to understand how the plugin system works. This was the sole biggest issue in using go-plugin.
 
+# Frontend
 
+## Architecture
 
+To adjust to the modular nature of the backend, the frontend is build with a microfrontend architecture. A webapplication with a microfrontend is split into many fully independent and selfcontaind modules, the microfrontends.
+In this Project, the frontend is split in to the loader and the components. The laoder is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation.
