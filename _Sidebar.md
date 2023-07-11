@@ -8,7 +8,7 @@
     - [[Developing a plugin for Excubitor]]
 - Frontend Documentation
     - [[Building the Frontend]]
-    - [[Example Nginx Configuration]]
+    - [[Sample NGINX Configuration]]
 - Protocol Documentation
     - [[Protocol]]
 - Reflection
