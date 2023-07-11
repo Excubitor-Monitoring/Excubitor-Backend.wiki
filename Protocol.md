@@ -102,11 +102,13 @@ A HIST Reply is encoded as an escaped json string within the value field of a we
 Semantics:
 
 ```json
-{
-    "timestamp": "<Timestamp compliant to RFC 3339>",
-    "message": {
-        "target": "<Target of the original message>",
-        "value": "<Value of the original message>"
-    }
-}
+[
+    {
+        "timestamp": "<Timestamp compliant to RFC 3339>",
+        "message": {
+            "target": "<Target of the original message>",
+            "value": "<Value of the original message>"
+        }
+    }, ...
+]
 ```
