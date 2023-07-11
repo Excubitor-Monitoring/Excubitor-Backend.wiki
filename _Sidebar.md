@@ -2,6 +2,7 @@
 - Application Documentation
     - [[Building from source]]
     - [[Configuration]]
+    - [[Reverse Proxy Configuration]]
     - [[Integrated modules]]
     - [[Developing a plugin for Excubitor]]
 - Protocol Documentation
