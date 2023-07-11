@@ -1,5 +1,6 @@
 - [[Home]]
 - Application Documentation
+    - [[Makefile]]
     - [[Building from source]]
     - [[Configuration]]
     - [[Reverse Proxy Configuration]]
