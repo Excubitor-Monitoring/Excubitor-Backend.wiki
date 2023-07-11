@@ -117,3 +117,23 @@ When requesting a resource via GET, the user has to wait until the next measurem
 
 The PubSub pattern certainly is useful. However, it may only be used where it can be really beneficial. For example, when handling events or whenever multiple parts of a software need to be informed about a certain message.
 
+# go-plugin
+
+`go-plugin` is the project we used to implement our plugin system. It is made by hashicorp and can be found in this [GitHub-Repository](https://github.com/hashicorp/go-plugin).
+
+## Pro
+
+With go-plugin and due to our flexible architecture it was exceptionally easy to implement a working RPC plugin system.
+
+Both the consumer (our backend application) and the provider (a plugin) need access to an interface that a plugin needs to implement. In our case we just created the package `shared` within our project and every Excubitor plugin needs to implement this interface and serve the implementation through go-plugin. After adding some boilerplate code for an RPC Server and RPC Client, everything was ready and working - sort of. Note: You can find information about creating an Excubitor plugin in the respective section of this wiki.
+
+## Contra
+
+With go-plugin it is recommended to use hashicorp's logging framework hclog. But at the point we implemented the plugin system we had already implemented our own logger. Luckily, as hclog defines a logger interface and through Golang's way of implementing interfaces implicitly we could implement a wrapper (or adapter) that allows us to translate hclog's statements to our own logging layer. 
+
+It is understandable that a company with this kind of library ecosystem likes to work with their respective tool chain. But a bit more flexibility would have been really nice.
+
+Another drawback of go-plugin lies in documentation. The documentation is somewhat all over the place. There are multiple small README files and an example folder. However, there is no single place to get all information about how to use go-plugin. Therefore, we needed to reverse engineer the examples to understand how the plugin system works. This was the sole biggest issue in using go-plugin.
+
+
+
