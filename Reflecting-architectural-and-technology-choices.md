@@ -147,3 +147,8 @@ In this Project, the frontend is split in to the loader and the components. The 
 
 The microfrontend architecture allows for a high degree of flexibility, every microfrontend is an independent web component and can use its own set of libraries, frameworks and only needs to comply with the predefined communication protocol betweent components.
 This also makes it possible to load the microfrontends during runtime in cases, where the exact set needed modules is not known at compile time.
+
+### Security
+
+Security is a hughe issue for dynamically loaded microfrontends.
+Because the authentification needs to be managed from a central instance, in this case the laoder, there is no way to limit the scope, that the micronfrontends can access, this is especially problematic for projects hadling sensitive data or altering the system.
