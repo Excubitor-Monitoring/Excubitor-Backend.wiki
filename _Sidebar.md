@@ -1,11 +1,12 @@
 - [[Home]]
-- Application Documentation
+- Backend Documentation
     - [[Makefile]]
     - [[Building from source]]
     - [[Configuration]]
     - [[Reverse Proxy Configuration]]
     - [[Integrated modules]]
     - [[Developing a plugin for Excubitor]]
+- Frontend Documentation
 - Protocol Documentation
     - [[Protocol]]
 - Reflection
