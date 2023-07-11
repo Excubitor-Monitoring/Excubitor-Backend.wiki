@@ -24,7 +24,7 @@ The credentials object for authenticating with PAM, looks like the following:
 ```json
 {
     "username": "<Your_Username>",
-    "password": "<Your_Password"
+    "password": "<Your_Password>"
 }
 ```
 
@@ -57,7 +57,7 @@ A WebSocket Message looks like the following:
 
 ```json
 {
-    "op": "<OP_Code",
+    "op": "<OP_Code>",
     "target": "<Your_Target>",
     "value": "<Your_Optional_Value>"
 }
@@ -106,7 +106,7 @@ Semantics:
     "timestamp": "<Timestamp compliant to RFC 3339>",
     "message": {
         "target": "<Target of the original message>",
-        "value": "<Value of the original message"
+        "value": "<Value of the original message>"
     }
 }
 ```
