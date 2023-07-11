@@ -2,7 +2,7 @@
 
 ## `install-deps`
 
-Install all Go dependencies. All other dependencies as outlined in the build instructions need to be installed separately. The steps may vary between distributions and operating systems.
+Installs all Go dependencies. All other dependencies as outlined in the build instructions need to be installed separately. The steps may vary between distributions and operating systems.
 
 ## `components`
 
