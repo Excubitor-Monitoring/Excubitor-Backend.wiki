@@ -140,4 +140,4 @@ Another drawback of go-plugin lies in documentation. The documentation is somewh
 ## Architecture
 
 To adjust to the modular nature of the backend, the frontend is build with a microfrontend architecture. A webapplication with a microfrontend is split into many fully independent and selfcontaind modules, the microfrontends.
-In this Project, the frontend is split in to the loader and the components. The laoder is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation.
+In this Project, the frontend is split in to the loader and the components. The laoder is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation. The components or microfrontends display the data from the backend plugins. The communication between the loader and the microfrontends is done with events on the window object in javascript.
