@@ -2,7 +2,7 @@
 
 - Git
   
-- [Node.js](https://nodejs.org/en/download/package-manager)
+- [Node.js package manager](https://nodejs.org/en/download/package-manager)
   
 
 **Clone the repository**
@@ -15,23 +15,23 @@ git clone https://github.com/Excubitor-Monitoring/Excubitor-Frontend
 cd Excubitor-Frontend
 ```
 
-**install the dependencies**
+**Install the dependencies**
 
 ```bash
 npm i
 ```
 
-**build the project**
+**Build the project**
 
 ```bash
 npm run build
 ```
 
-The Frontend can now be found in the following directory
+The Frontend can now be found in the following directory:
 
 ```
 Excubitor-Frontend/build
 ```
 
-and it can be deliveredwith any webserver, that supports single page applications.
-A sample configuration for NGINX is provided.
+and it can be delivered through any webserver that supports single page applications.
+A sample configuration for NGINX is provided in [[Sample NGINX Configuration]].
