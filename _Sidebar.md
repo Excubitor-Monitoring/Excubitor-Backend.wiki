@@ -3,6 +3,7 @@
     - [[Makefile]]
     - [[Building from source]]
     - [[Configuration]]
+    - [[Authentication Setup]]
     - [[Reverse Proxy Configuration]]
     - [[Integrated modules]]
     - [[Developing a plugin for Excubitor]]
