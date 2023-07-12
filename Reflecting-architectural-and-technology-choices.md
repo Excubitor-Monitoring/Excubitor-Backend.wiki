@@ -139,16 +139,16 @@ Another drawback of go-plugin lies in documentation. The documentation is somewh
 
 ## Architecture
 
-To adjust to the modular nature of the backend, the frontend is build with a microfrontend architecture. A webapplication with a microfrontend is split into many fully independent and selfcontaind modules, the microfrontends.
+To adjust to the modular nature of the backend, the frontend is build with a microfrontend architecture. A web application with a microfrontend is split into many fully independent and selfcontained modules, the microfrontends.
 
-In this Project, the frontend is split in to the loader and the components. The laoder is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation. The components or microfrontends display the data from the backend plugins. The communication between the loader and the microfrontends is done with events on the window object in javascript.
+In this project, the frontend is split in to the loader and the components. The loader is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation. The components or microfrontends display the data from the backend plugins. The communication between the loader and the microfrontends is done through events on the window object.
 
 ### Modularity and flexibility
 
-The microfrontend architecture allows for a high degree of flexibility, every microfrontend is an independent web component and can use its own set of libraries, frameworks and only needs to comply with the predefined communication protocol betweent components.
-This also makes it possible to load the microfrontends during runtime in cases, where the exact set needed modules is not known at compile time.
+The microfrontend architecture allows for a high degree of flexibility, every microfrontend is an independent web component and can use its own set of libraries, frameworks and only needs to comply with the predefined communication protocol between components.
+This also makes it possible to load the microfrontends during runtime in cases, where the exact set of needed modules is not known at compile time.
 
 ### Security
 
-Security is a hughe issue for dynamically loaded microfrontends.
-Because the authentification needs to be managed from a central instance, in this case the laoder, there is no way to limit the scope, that the micronfrontends can access, this is especially problematic for projects hadling sensitive data or altering the system.
+Security is a huge issue for dynamically loaded microfrontends.
+Because the authentication needs to be managed from a central instance, in this case the loader, there is no way to limit the scope, that the microfrontends can access, this is especially problematic in projects handling sensitive data or altering the system.
