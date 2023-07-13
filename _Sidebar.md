@@ -5,13 +5,13 @@
     - [[Configuration]]
     - [[Authentication Setup]]
     - [[Reverse Proxy Configuration]]
-    - [[Integrated modules]]
     - [[Developing a plugin for Excubitor]]
 - Frontend Documentation
     - [[Building the Frontend]]
     - [[Sample NGINX Configuration]]
 - Protocol Documentation
     - [[Protocol]]
+    - [[Integrated modules]]
 - Reflection
     - [[Reflecting architectural and technology choices]]
     - [[Missing features and design issues]]
