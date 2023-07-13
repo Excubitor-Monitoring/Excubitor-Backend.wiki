@@ -125,7 +125,7 @@ We opted to use WebSocket for transferring the actual data between our frontend 
 
 For realizing WebSockets in Go we used the Gobwas/ws library. Before switching to Gobwas/ws we used the x/net package Gobwas/ws is based on. However, x/net does not implement the HTTP 1.1 Upgrade mechanism that was essential for us as we wanted to use a Reverse Proxy for securing the WebSocket connection. Gobwas/ws also contains the wsutil package that brings a high-level API for sending and receiving WebSocket messages that made our code way more maintainable and readable.
 
-## HTTP/1.1 Upgrade
+### HTTP/1.1 Upgrade
 
 Some may consider HTTP 1.1 legacy or even EOL as HTTP/2 and HTTP/3 are out and provide a multitude of performance improvements, especially in mobile use. However, HTTP/2 and HTTP/3 don't provide a suitable alternative for HTTP/1.1's Upgrade mechanism and the proposed method of tunneling websocket through a HTTP/2 stream (see: [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)) is not widely implemented.
 
