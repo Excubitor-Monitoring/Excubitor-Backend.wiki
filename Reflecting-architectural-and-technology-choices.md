@@ -117,6 +117,26 @@ When requesting a resource via GET, the user has to wait until the next measurem
 
 The PubSub pattern certainly is useful. However, it may only be used where it can be really beneficial. For example, when handling events or whenever multiple parts of a software need to be informed about a certain message.
 
+# WebSocket
+
+We opted to use WebSocket for transferring the actual data between our frontend and backend. This decision was made because WebSocket allows for full-duplex communication which came in handy with our subscriber mechanism.
+
+## Gobwas/ws
+
+For realizing WebSockets in Go we used the Gobwas/ws library. Before switching to Gobwas/ws we used the x/net package Gobwas/ws is based on. However, x/net does not implement the HTTP 1.1 Upgrade mechanism that was essential for us as we wanted to use a Reverse Proxy for securing the WebSocket connection. Gobwas/ws also contains the wsutil package that brings a high-level API for sending and receiving WebSocket messages that made our code way more maintainable and readable.
+
+## HTTP/1.1 Upgrade
+
+Some may consider HTTP 1.1 legacy or even EOL as HTTP/2 and HTTP/3 are out and provide a multitude of performance improvements, especially in mobile use. However, HTTP/2 and HTTP/3 don't provide a suitable alternative for HTTP/1.1's Upgrade mechanism and the proposed method of tunneling websocket through a HTTP/2 stream (see: [RFC 8441](https://datatracker.ietf.org/doc/html/rfc8441)) is not widely implemented.
+
+As we required encrypted WebSocket connections and did not want to implement encryption in our application, we needed to fall back to HTTP/1.1. And as Monitoring Software isn't often used in a mobile setting, HTTP/2 and HTTP/3 would only be a nice-to-have.
+
+### When to use Gobwas/ws?
+
+Gobwas/ws is a really good library for WebSockets, while x/net is more than enough for most use cases. However, using its WebSocket Upgrader is exceptionally easy, flexible and comfortable. So, in theory one could even use x/net for the actual WebSocket connection and just use Gobwas/ws' WebSocket Upgrader.
+
+tl;dr - Use Gobwas/ws whenever you want a more high level API for WebSockets, use x/net when you need low level access to the WebSocket connection. Gobwas/ws can also provide this low level access and you can always fall back to x/net methods but we figured, the overhead is not worth it.
+
 # go-plugin
 
 `go-plugin` is the project we used to implement our plugin system. It is made by hashicorp and can be found in this [GitHub-Repository](https://github.com/hashicorp/go-plugin).
