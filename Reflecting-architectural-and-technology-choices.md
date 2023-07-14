@@ -172,3 +172,11 @@ This also makes it possible to load the microfrontends during runtime in cases, 
 
 Security is a huge issue for dynamically loaded microfrontends.
 Because the authentication needs to be managed from a central instance, in this case the loader, there is no way to limit the scope, that the microfrontends can access, this is especially problematic in projects handling sensitive data or altering the system.
+
+### Overhead
+
+Because every Webcomponent is isolated, shared libraries and styles have to be included in every microfrontend, that leads to huge project sizes and in the long term can lead to inconsistencies.
+
+### When to use Microfrontends
+
+Only if you absolutly have to, the overhead and security issues make them impractical for most real world usecases. In some insances you cant avoid them, especially if the frontend to an application has to adjust to the backend during runtime. For most scenarios it is a better approach to build an optimized frontend during install, build or start time, if you need to adjust the frontend to a pluginarchitecture in the backend.
