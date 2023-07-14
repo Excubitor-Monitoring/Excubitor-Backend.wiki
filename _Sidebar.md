@@ -5,7 +5,7 @@
     - [[Configuration]]
     - [[Authentication Setup]]
     - [[Reverse Proxy Configuration]]
-    - [[Developing a plugin for Excubitor]]
+    - [[Plugins for Excubitor]]
 - Frontend Documentation
     - [[Building the Frontend]]
     - [[Sample NGINX Configuration]]
