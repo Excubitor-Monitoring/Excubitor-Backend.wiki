@@ -1,6 +1,6 @@
 The following configuration file can be used to deliver the frontend loader. Note that this configuration is different from the one delivering the backend application as these two parts can theoretically be hosted on two separate machines.
 
-```
+```nginx
 server {
     listen 80;
     server_name <Your_Hostname>;
