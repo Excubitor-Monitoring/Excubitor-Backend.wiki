@@ -180,3 +180,15 @@ Because every Webcomponent is isolated, shared libraries and styles have to be i
 ### When to use Microfrontends
 
 Only if you absolutly have to, the overhead and security issues make them impractical for most real world usecases. In some insances you cant avoid them, especially if the frontend to an application has to adjust to the backend during runtime. For most scenarios it is a better approach to build an optimized frontend during install, build or start time, if you need to adjust the frontend to a pluginarchitecture in the backend.
+
+## Svelte
+Svelte was used for the microfrontends. I general it was a pleasent expirience and in many way much more elegant than frameworks like react.
+The Highlights include:
+
+### .svelte Files
+Javascript, HTML and CSS are all written in one file by default, although splitting up components in to multiple files is possible if needed. This makes smaller components much compacter and clearer than in other frameworks.
+The .svelte use notmal HTML instead of JSX, this allows for better seperation of UI and logic. To use functionallity, that is normally done with JSX there are special logic blocks in the svelte-HTML. Those include {#if}, {#each}, {#await}.
+
+### Reactivity and global state
+
+Variables in svelte are reactive by default, therfore there is no need to think about state.
