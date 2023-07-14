@@ -48,6 +48,7 @@ deb http://deb.debian.org/debian bullseye-backports main
 ```bash
 sudo apt update
 sudo apt install -t bullseye-backports golang-1.19
+export PATH=$PATH:/usr/lib/go-1.19/bin
 sudo apt install make libpam0g-dev
 ```
 
