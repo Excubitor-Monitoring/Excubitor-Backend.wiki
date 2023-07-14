@@ -13,7 +13,7 @@
 - Protocol Documentation
     - [[Protocol]]
     - [[Integrated modules]]
-    - [[Filesystem-Plugin - Protocol]]
+    - [[Filesystem‐Plugin-‐-Protocol]]
 - Reflection
     - [[Reflecting architectural and technology choices]]
     - [[Missing features and design issues]]
