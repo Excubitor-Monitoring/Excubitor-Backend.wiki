@@ -155,59 +155,57 @@ It is understandable that a company with this kind of library ecosystem likes to
 
 Another drawback of go-plugin lies in documentation. The documentation is somewhat all over the place. There are multiple small README files and an example folder. However, there is no single place to get all information about how to use go-plugin. Therefore, we needed to reverse engineer the examples to understand how the plugin system works. This was the sole biggest issue in using go-plugin.
 
-# Frontend
-
-## Architecture
+# Frontend Architecture
 
 To adjust to the modular nature of the backend, the frontend is build with a microfrontend architecture. A web application with a microfrontend is split into many fully independent and selfcontained modules, the microfrontends.
 
 In this project, the frontend is split into the loader and the components. The loader is responsible for authentication, communication with the backend, loading the components, delivering data to the components and navigation. The components or microfrontends display the data from the backend plugins. The communication between the loader and the microfrontends is done through events on the window object.
 
-### Modularity and flexibility
+## Modularity and flexibility
 
 The microfrontend architecture allows for a high degree of flexibility, every microfrontend is an independent web component and can use its own set of libraries or even frameworks and only needs to comply with the predefined communication protocol between components.
 This also makes it possible to load the microfrontends during runtime in cases, where the exact set of needed modules is not known at compile time.
 
-### Security
+## Security
 
 Security is a huge issue for dynamically loaded microfrontends.
 Because the authentication needs to be managed from a central instance, in this case the loader, there is no way to limit the scope that the microfrontends can access. This is especially problematic in projects handling sensitive data or altering the system.
 
-### Overhead
+## Overhead
 
 Because every web component is isolated, shared libraries and styles have to be included in every microfrontend. This leads to huge project sizes and can lead to inconsistencies in the long term.
 
-### When to use Microfrontends
+## When to use Microfrontends
 
 Only if you absolutely have to! The overhead and security issues make them impractical for most real world use cases. In some instances you can't avoid them, especially if the frontend to an application has to adjust to the backend at runtime. For most scenarios, a better approach would be to build an optimized frontend during install, build or start time, if you need to adjust the frontend to a plugin architecture in the backend.
 
-## Svelte
+# Svelte
 Svelte was used for the microfrontends. I general it was a pleasant experience and in many ways much more elegant than frameworks like React.
 The Highlights include:
 
-### .svelte Files
+## .svelte Files
 Javascript, HTML and CSS are all written in one file by default, although splitting up components in to multiple files is possible if needed. This makes smaller components much more compact and clearer than in other frameworks.
 The .svelte-files use normal HTML instead of JSX, this allows for better separation of UI and logic. To use functionality, that is normally done with JSX there are special logic blocks in the svelte-HTML. Those include {#if}, {#each}, {#await}.
 
-### Reactivity and global state
+## Reactivity and global state
 
 Variables in svelte are reactive by default, therefore there is no need to think about state.
 Management for global state is included by default which makes libraries like Redux redundant. In my opinion, it also is much easier to understand than Redux.
 
-### Web Components
+## Web Components
 
 Albeit all the benefits, I would highly recommend not to build web components with svelte. As of version 3 there is no control over the lifecycle functions and control over the shadow-DOM is only possible with hacks and comes with substantial limitations.
 
-### When to use svelte
+## When to use svelte
 
 Svelte was very pleasant to work with and I will definitely use it again. The documentation is great and it can do everything other lightweight frameworks like React or Vue.js can do. Most of the times in even more elegant ways.
 
 10/10 would recommend (if you don't want to build web components)
 
-## Svelte-Kit
+# Svelte-Kit
 
 Svelte-Kit is the fullstack framework in the svelte ecosystem we used in the loader. It is quite a bit more complex than standalone svelte and was mainly used for the included directory based router. 
 
-### When to use Svelte-Kit
+## When to use Svelte-Kit
 
 If I have to build a fullstack application, I can definitely see myself exploring Svelte-Kit further, especially for the many build options that include server-side rendering for many platforms and the "batteries included" approach.
