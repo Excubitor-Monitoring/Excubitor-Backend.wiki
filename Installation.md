@@ -22,6 +22,8 @@ For testing purposes, any character sequence will be sufficient.
 
 The rest of the application will be installed in `/opt/excubitor`. You can also find the plugins folder, database file and log file in this folder. 
 
+### SystemD service
+
 The .deb package also automatically installs a systemd unit file which can be started using the following command:
 
 ```bash
