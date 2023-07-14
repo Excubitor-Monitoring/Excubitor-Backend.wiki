@@ -55,7 +55,7 @@ sudo apt install make libpam0g-dev npm
 npm install --global yarn
 ```
 
-#### Debian 12 (bookworm)
+#### Debian 12 (Bookworm)
 
 ##### 1. apt update 
 
