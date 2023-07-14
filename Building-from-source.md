@@ -81,3 +81,7 @@ make build
 
 The compiled binary can be found in the `bin` folder
 
+## Run project
+
+When running the project without using the .deb package, make sure to create a valid config file and the plugins folder. **Otherwise, the application will not start!**
+
