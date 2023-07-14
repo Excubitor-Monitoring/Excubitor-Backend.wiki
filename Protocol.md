@@ -39,6 +39,10 @@ After authenticating successfully, you'll receive an auth response like the foll
 }
 ```
 
+### Refreshing your tokens
+
+The endpoint `/auth/refresh` can be used to get a new access token. Therefore, you need to authenticate using the refresh token by HTTP bearer authentication. However, this method is discouraged and we have not implemented refreshing a session in the frontend as the sessions usually are not long enough for a need to refresh them.
+
 # The WebSocket Protocol
 
 ## Connecting to WebSocket
