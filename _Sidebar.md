@@ -2,6 +2,7 @@
 - Backend Documentation
     - [[Makefile]]
     - [[Building from source]]
+    - [[Installation]]
     - [[Configuration]]
     - [[Authentication Setup]]
     - [[Reverse Proxy Configuration]]
