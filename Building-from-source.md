@@ -79,9 +79,18 @@ To build the project run the following command in the project's root directory:
 make build
 ```
 
+To package the project you need to be running a Debian system and have `dpkg-deb` installed. 
+
+If you want to build the package, run:
+
+```bash
+make package/deb
+```
+
+You'll find the package in the `package/deb` folder.
+
 The compiled binary can be found in the `bin` folder
 
 ## Run project
 
 When running the project without using the .deb package, make sure to create a valid config file and the plugins folder. **Otherwise, the application will not start!**
-
