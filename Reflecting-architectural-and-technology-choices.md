@@ -115,7 +115,9 @@ When requesting a resource via GET, the user has to wait until the next measurem
 
 ## tl;dr
 
-The Pub-Sub pattern certainly is useful. However, it may only be used where it can be really beneficial. For example, when handling events or whenever multiple parts of a software need to be informed about a certain message.
+The Pub-Sub pattern certainly is useful. However, it may only be used where it can be really beneficial, especially in highly object oriented programming languages where it can assist in de-tangling spaghetti code. 
+
+The Pub-Sub pattern really shines when it comes handling events (like in the Excubitor-Frontend) or whenever multiple parts of a software need to be informed about a certain message. Bidirectional communication in the way we would have needed it, however, makes things way more complicated and in this case you should ask yourself if there is no other solution to your requirements.
 
 # WebSocket
 
@@ -145,7 +147,9 @@ tl;dr - Use Gobwas/ws whenever you want a more high level API for WebSockets, us
 
 With go-plugin and due to our flexible architecture it was exceptionally easy to implement a working RPC plugin system.
 
-Both the consumer (our backend application) and the provider (a plugin) need access to an interface that a plugin needs to implement. In our case we just created the package `shared` within our project and every Excubitor plugin needs to implement this interface and serve the implementation through go-plugin. After adding some boilerplate code for an RPC Server and RPC Client, everything was ready and working - sort of. Note: You can find information about creating an Excubitor plugin in the respective section of this wiki.
+Both the consumer (our backend application) and the provider (a plugin) need access to an interface that a plugin needs to implement. In our case we just created the package `shared` within our project and every Excubitor plugin needs to implement this interface and serve the implementation through go-plugin. After adding some boilerplate code for an RPC Server and RPC Client, everything was ready and working - sort of. It even supports using gRPC instead of Go's own RPC implementation so that one can implement plugins using any gRPC-supported programming language.
+
+Note: You can find information about creating an Excubitor plugin in the respective section of this wiki.
 
 ## Contra
 
@@ -154,6 +158,10 @@ With go-plugin it is recommended to use hashicorp's logging framework hclog. But
 It is understandable that a company with this kind of library ecosystem likes to work with their respective tool chain. But a bit more flexibility would have been really nice.
 
 Another drawback of go-plugin lies in documentation. The documentation is somewhat all over the place. There are multiple small README files and an example folder. However, there is no single place to get all information about how to use go-plugin. Therefore, we needed to reverse engineer the examples to understand how the plugin system works. This was the sole biggest issue in using go-plugin.
+
+## When to use go-plugin
+
+go-plugin is incredibly good for adding plugin functionality to applications. Even though it lacks in documentation and flexibility of choice regarding the logger, I would always use go-plugin when using Go. Especially the possibility to use gRPC instead of Go's own RPC implementation makes it appealing to use go-plugin and use multiple programming languages for implementing plugins.
 
 # Frontend Architecture
 
