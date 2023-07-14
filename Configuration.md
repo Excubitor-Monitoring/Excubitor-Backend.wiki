@@ -17,6 +17,7 @@ _Note: 1 is most important_
 
 |YAML-Parameter|Environment variable|Command line flag|Default|Possible values|
 |--------------|--------------------|-----------------|-------|---------------|
+|N/A|N/A|--config <PATH_TO_CONFIG_FILE>|"config.yml"|Any path to a valid config file|
 |logging.log_level|EXCUBITOR_LOGGING_LOG-LEVEL|N/A|INFO|TRACE, DEBUG, INFO, WARN, ERROR, FATAL|
 |logging.method|EXCUBITOR_LOGGING_METHOD|N/A|CONSOLE|CONSOLE, FILE, HYBRID|
 |http.host|EXCUBITOR_HTTP_HOST|--host <HOST>|0.0.0.0|Any valid hostname|
