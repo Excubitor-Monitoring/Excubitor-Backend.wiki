@@ -203,3 +203,11 @@ I would highly recomend not to build webcomponents with svelte. In version 3 the
 Svelte was very pleasent to work with and i will definetly use it again. The documentation is great and it can do everything, that other lightweight frameworks like react or vue can do, most of the times in even more elegant ways.
 
 10/10 would reccomend (if you don't want to build webcomponents)
+
+## Svelte-Kit
+
+Svelte-Kit is the fullstack framework from svelte and was used in the loader. It is quite bit more complex than standalone svelte and was mainly used for the included directory based router. 
+
+### When to use Svelte-Kit
+
+If i have to build a fullstack application, i can deffinetly see myself exploring Svelte-Kit further, esepially for the many build options that include serverside rendering for many platforms and the batteries included approach.
