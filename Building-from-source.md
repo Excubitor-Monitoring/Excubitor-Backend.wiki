@@ -67,6 +67,7 @@ sudo apt update
 
 ```bash
 sudo apt install golang-1.19 libpam0g-dev npm make
+export PATH=$PATH:/usr/lib/go-1.19/bin
 npm install --global yarn
 ```
 
