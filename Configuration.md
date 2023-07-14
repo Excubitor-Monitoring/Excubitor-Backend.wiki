@@ -2,6 +2,8 @@
 
 The backend application can be configured through multiple configuration types. 
 
+A sample configuration file can be found in the repository. Its name is `config.sample.yml`.
+
 ## Configuration source priority
 
 1. Command line flags
