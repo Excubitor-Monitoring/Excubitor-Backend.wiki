@@ -217,3 +217,15 @@ Svelte-Kit is the fullstack framework in the svelte ecosystem we used in the loa
 ## When to use Svelte-Kit
 
 If I have to build a fullstack application, I can definitely see myself exploring Svelte-Kit further, especially for the many build options that include server-side rendering for many platforms and the "batteries included" approach.
+
+# TailwindCSS
+
+Tailwind comes in handy when aiming for rapid, consistent styling in a web application. It also lightens the burden of having to know the multitude of CSS properties as it combines them into concise and plausible classes.
+
+Compared to component based CSS frameworks like Bootstrap, it allows for a much higher degree of flexibility and ability to customize the looks of a resulting web application. Besides that, it is easier to style self-made components.
+
+Tailwind's preprocessor postCSS minimizes the resulting file sizes by only shipping the needed CSS classes. Through directives like @apply it allows to keep the HTML clear by avoiding repeating, long lists of classes.
+
+## When to use TailwindCSS
+
+I would recommend to use it in any application. It provides aid where aid is needed and doesn't interfere with my way of coding.
