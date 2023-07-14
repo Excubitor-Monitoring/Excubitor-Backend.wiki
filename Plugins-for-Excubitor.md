@@ -1,3 +1,9 @@
+# Installing a plugin
+
+To install a plugin, you need to create the plugins folder within Excubitor's working directory. When using the .deb package, this is `/opt/excubitor`. 
+
+In there you want to create a folder with the name of the plugin. In this folder, you drop the `.plugin`-file. When restarting Excubitor either manually or through systemd, the plugin will be loaded.
+
 # Developing a plugin for Excubitor
 
 ## ModuleProvider
