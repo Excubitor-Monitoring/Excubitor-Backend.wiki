@@ -193,3 +193,13 @@ The .svelte use notmal HTML instead of JSX, this allows for better seperation of
 
 Variables in svelte are reactive by default, therfore there is no need to think about state.
 Mangement for global state is included by default and there is no need for libraries like Redux, also its much easier to unserstand than Redux.
+
+### Web Components
+
+I would highly recomend not to build webcomponents with svelte. In version 3 there is no contol over the lifecycle functions and control over the shaddow-DOM is only possible with hacks and also very limited.
+
+### When to use svelte
+
+Svelte was very pleasent to work with and i will definetly use it again. The documentation is great and it can do everything, that other lightweight frameworks like react or vue can do, most of the times in even more elegant ways.
+
+10/10 would reccomend (if you don't want to build webcomponents)
