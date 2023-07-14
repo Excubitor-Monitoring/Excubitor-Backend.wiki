@@ -2,7 +2,7 @@
 
 - Git
   
-- [Node.js package manager](https://nodejs.org/en/download/package-manager)
+- [Node.js](https://nodejs.org/en/download/package-manager)
   
 
 **Clone the repository**
