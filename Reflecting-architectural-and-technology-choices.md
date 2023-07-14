@@ -192,3 +192,4 @@ The .svelte use notmal HTML instead of JSX, this allows for better seperation of
 ### Reactivity and global state
 
 Variables in svelte are reactive by default, therfore there is no need to think about state.
+Mangement for global state is included by default and there is no need for libraries like Redux, also its much easier to unserstand than Redux.
