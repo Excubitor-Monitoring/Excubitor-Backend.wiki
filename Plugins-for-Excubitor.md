@@ -4,6 +4,8 @@ To install a plugin, you need to create the plugins folder within Excubitor's wo
 
 In there you want to create a folder with the name of the plugin. In this folder, you drop the `.plugin`-file. When restarting Excubitor either manually or through systemd, the plugin will be loaded.
 
+Note: Make sure that the `.plugin` file is executable! If not, try `chmod +x *.plugin`.
+
 ## Sample plugin
 
 You can find a sample plugin in [Filesystem-Plugin](https://github.com/Excubitor-Monitoring/Filesystem-Plugin). It can be built using `make build`. For more information consult the README file in the repository.
