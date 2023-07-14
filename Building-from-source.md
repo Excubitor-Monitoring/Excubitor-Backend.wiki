@@ -9,6 +9,7 @@ The following packages are needed for building.
 - Go 1.19 or 1.20
 - make
 - libpam
+- yarn
 
 The remaining dependencies are automatically installed by go. Thus, an active internet connection is needed to build the project reliably.
 
@@ -24,7 +25,8 @@ sudo dnf install golang make pam-devel
 
 ```bash
 sudo apt update
-sudo apt install golang make libpam0g-dev
+sudo apt install golang make libpam0g-dev npm
+npm install --global yarn
 ```
 
 #### Debian 11 (Bullseye)
@@ -49,7 +51,23 @@ deb http://deb.debian.org/debian bullseye-backports main
 sudo apt update
 sudo apt install -t bullseye-backports golang-1.19
 export PATH=$PATH:/usr/lib/go-1.19/bin
-sudo apt install make libpam0g-dev
+sudo apt install make libpam0g-dev npm
+npm install --global yarn
+```
+
+#### Debian 12 (bookworm)
+
+##### 1. apt update 
+
+```bash
+sudo apt update
+```
+
+#### 2. Install dependencies
+
+```bash
+sudo apt install golang-1.19 libpam0g-dev npm make
+npm install --global yarn
 ```
 
 ## Build project
